@@ -63,7 +63,7 @@ $ npm install -g @cloudiva.net/cli
 $ diva COMMAND
 running command...
 $ diva (--version|-v)
-@cloudiva.net/cli/0.10.0 darwin-arm64 node-v22.23.2
+@cloudiva.net/cli/0.10.1 darwin-arm64 node-v22.23.2
 $ diva --help [COMMAND]
 USAGE
   $ diva COMMAND
@@ -146,7 +146,7 @@ EXAMPLES
     $ diva account info
 ```
 
-_See code: [src/commands/account/info.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/info.ts)_
+_See code: [src/commands/account/info.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/account/info.ts)_
 
 ## `diva account list`
 
@@ -168,7 +168,7 @@ EXAMPLES
     $ diva account list
 ```
 
-_See code: [src/commands/account/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/list.ts)_
+_See code: [src/commands/account/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/account/list.ts)_
 
 ## `diva account remove`
 
@@ -190,7 +190,7 @@ EXAMPLES
     $ diva account remove
 ```
 
-_See code: [src/commands/account/remove.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/remove.ts)_
+_See code: [src/commands/account/remove.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/account/remove.ts)_
 
 ## `diva account use`
 
@@ -217,7 +217,7 @@ EXAMPLES
     $ diva account use --user me@example.com
 ```
 
-_See code: [src/commands/account/use.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/use.ts)_
+_See code: [src/commands/account/use.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/account/use.ts)_
 
 ## `diva autocomplete [SHELL]`
 
@@ -276,7 +276,7 @@ EXAMPLES
     $ diva cloudserver create --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/create.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/create.ts)_
+_See code: [src/commands/cloudserver/create.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/cloudserver/create.ts)_
 
 ## `diva cloudserver delete`
 
@@ -304,7 +304,7 @@ EXAMPLES
     $ diva cloudserver delete --hostname my-vps --yes
 ```
 
-_See code: [src/commands/cloudserver/delete.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/delete.ts)_
+_See code: [src/commands/cloudserver/delete.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/cloudserver/delete.ts)_
 
 ## `diva cloudserver list`
 
@@ -326,7 +326,7 @@ EXAMPLES
     $ diva cloudserver list
 ```
 
-_See code: [src/commands/cloudserver/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/list.ts)_
+_See code: [src/commands/cloudserver/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/cloudserver/list.ts)_
 
 ## `diva cloudserver restart`
 
@@ -353,7 +353,7 @@ EXAMPLES
     $ diva cloudserver restart --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/restart.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/restart.ts)_
+_See code: [src/commands/cloudserver/restart.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/cloudserver/restart.ts)_
 
 ## `diva cloudserver start`
 
@@ -380,7 +380,7 @@ EXAMPLES
     $ diva cloudserver start --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/start.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/start.ts)_
+_See code: [src/commands/cloudserver/start.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/cloudserver/start.ts)_
 
 ## `diva cloudserver stop`
 
@@ -407,7 +407,7 @@ EXAMPLES
     $ diva cloudserver stop --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/stop.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/stop.ts)_
+_See code: [src/commands/cloudserver/stop.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/cloudserver/stop.ts)_
 
 ## `diva deploy`
 
@@ -447,7 +447,7 @@ EXAMPLES
     DIVA_DEBUG=true diva deploy -s my-app
 ```
 
-_See code: [src/commands/deploy.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/deploy.ts)_
+_See code: [src/commands/deploy.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/deploy.ts)_
 
 ## `diva help [COMMAND]`
 
@@ -485,7 +485,7 @@ DESCRIPTION
   sign in with an API key from the panel
 ```
 
-_See code: [src/commands/login.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/login.ts)_
+_See code: [src/commands/login.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/login.ts)_
 
 ## `diva plugins`
 
@@ -803,7 +803,7 @@ EXAMPLES
     $ diva service domain add -s my-app -d www.example.com
 ```
 
-_See code: [src/commands/service/domain/add.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/domain/add.ts)_
+_See code: [src/commands/service/domain/add.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/domain/add.ts)_
 
 ## `diva service domain remove`
 
@@ -831,7 +831,7 @@ EXAMPLES
     $ diva service domain remove -s my-app -d www.example.com
 ```
 
-_See code: [src/commands/service/domain/remove.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/domain/remove.ts)_
+_See code: [src/commands/service/domain/remove.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/domain/remove.ts)_
 
 ## `diva service list`
 
@@ -857,7 +857,7 @@ EXAMPLES
     $ diva account use -u me@example.com && diva service list
 ```
 
-_See code: [src/commands/service/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/list.ts)_
+_See code: [src/commands/service/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/list.ts)_
 
 ## `diva service logs`
 
@@ -892,7 +892,7 @@ EXAMPLES
     $ diva service logs -s my-app > my-app.log
 ```
 
-_See code: [src/commands/service/logs.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/logs.ts)_
+_See code: [src/commands/service/logs.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/logs.ts)_
 
 ## `diva service resize`
 
@@ -926,7 +926,7 @@ EXAMPLES
     $ diva service resize -s my-app --ram 4
 ```
 
-_See code: [src/commands/service/resize.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/resize.ts)_
+_See code: [src/commands/service/resize.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/resize.ts)_
 
 ## `diva service restart`
 
@@ -957,7 +957,7 @@ EXAMPLES
     $ diva service restart -s my-app && diva service logs -s my-app
 ```
 
-_See code: [src/commands/service/restart.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/restart.ts)_
+_See code: [src/commands/service/restart.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/restart.ts)_
 
 ## `diva service start`
 
@@ -988,7 +988,7 @@ EXAMPLES
     $ diva service start -s my-app
 ```
 
-_See code: [src/commands/service/start.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/start.ts)_
+_See code: [src/commands/service/start.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/start.ts)_
 
 ## `diva service stop`
 
@@ -1019,7 +1019,7 @@ EXAMPLES
     $ diva service stop -s my-app
 ```
 
-_See code: [src/commands/service/stop.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/stop.ts)_
+_See code: [src/commands/service/stop.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/service/stop.ts)_
 
 ## `diva version`
 
@@ -1061,5 +1061,5 @@ EXAMPLES
     $ diva wallet list
 ```
 
-_See code: [src/commands/wallet/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/wallet/list.ts)_
+_See code: [src/commands/wallet/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.1/src/commands/wallet/list.ts)_
 <!-- commandsstop -->
