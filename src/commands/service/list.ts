@@ -24,13 +24,10 @@ export default class ServiceList extends Command {
   public async run(): Promise<void> {
     await this.parse(ServiceList);
     const cli = this;
+    await this.init_run();
+    await this.require_login();
+
     try {
-      await this.init_run();
-
-      if (!(await this.require_login())) {
-        return;
-      }
-
       const all_services = await this.get_services();
       if (all_services.length === 0) {
         cli.log(ui.info('You have no services yet.'));

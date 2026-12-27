@@ -19,7 +19,7 @@ Deploy and manage your [Cloudiva](https://cloudiva.net) services from the termin
   # 1. Install
   npm install -g @cloudiva.net/cli
 
-  # 2. Sign in (or use an API token: diva login -t <token>)
+  # 2. Create a panel API key with account:read and the permissions your commands need.
   diva login
 
   # 3. See what you have
@@ -45,6 +45,17 @@ Files are excluded from the upload using `.divaignore`, falling back to
 `.dockerignore` and then `.gitignore`. Run with `DIVA_DEBUG=true` to see exactly
 what was skipped.
 
+## Upgrade from 0.9.x
+
+Version 0.10.0 requires a Cloudiva Hub V1 endpoint that supports Bearer API keys.
+Email/password login and legacy tokens are no longer supported. Create a panel
+key with `account:read` and the scopes needed by your commands. Run `diva login`
+and paste the key at the hidden prompt. In CI, set `DIVA_API_KEY` as a secret
+and run `diva login` before running other commands.
+
+After changing `DIVA_API_URL`, sign in with a key for that environment.
+Signing in again with the same email replaces the saved profile.
+
 # Usage
 <!-- usage -->
 ```sh-session
@@ -52,7 +63,7 @@ $ npm install -g @cloudiva.net/cli
 $ diva COMMAND
 running command...
 $ diva (--version|-v)
-@cloudiva.net/cli/0.9.0 darwin-arm64 node-v20.13.1
+@cloudiva.net/cli/0.10.0 darwin-arm64 node-v22.23.2
 $ diva --help [COMMAND]
 USAGE
   $ diva COMMAND
@@ -64,13 +75,14 @@ USAGE
 | Variable | Description |
 | --- | --- |
 | `DIVA_DEBUG` | Set to `true` to print full error details (status code, endpoint, error code, response body) and ignored-file logs during deploy. |
+| `DIVA_API_KEY` | Panel API key for non-interactive `diva login`. |
 | `DIVA_API_URL` | Override the API base URL. Defaults to `https://apihub.cloudiva.net/fa/api/v1/`. |
 | `DIVA_INSECURE_TLS` | Set to `true` to skip TLS certificate verification. Only for servers with a self-signed certificate — it disables protection against interception, so the CLI warns whenever it is active. |
 | `DIVA_NO_UPDATE_CHECK` | Set to any value to disable the "new version available" check entirely. Also honours `NO_UPDATE_NOTIFIER`, and it is skipped automatically when `CI` is set. |
 | `DIVA_NPM_REGISTRY` | npm registry used for the update check. Defaults to `https://registry.npmjs.org`. |
 | `http_proxy` / `https_proxy` | Route requests through an HTTP proxy. |
 
-Credentials are stored in `~/.diva.json` with `0600` permissions (readable only by you).
+Credentials are stored in `~/.diva.json` with mode `0600` on POSIX filesystems. On Windows, restrict access using your profile’s file permissions.
 
 The update check is designed to stay out of your way: it contacts the registry at
 most once every 24 hours, gives up after 1.5 seconds, writes its notice to stderr
@@ -134,7 +146,7 @@ EXAMPLES
     $ diva account info
 ```
 
-_See code: [src/commands/account/info.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/account/info.ts)_
+_See code: [src/commands/account/info.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/info.ts)_
 
 ## `diva account list`
 
@@ -156,7 +168,7 @@ EXAMPLES
     $ diva account list
 ```
 
-_See code: [src/commands/account/list.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/account/list.ts)_
+_See code: [src/commands/account/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/list.ts)_
 
 ## `diva account remove`
 
@@ -178,7 +190,7 @@ EXAMPLES
     $ diva account remove
 ```
 
-_See code: [src/commands/account/remove.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/account/remove.ts)_
+_See code: [src/commands/account/remove.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/remove.ts)_
 
 ## `diva account use`
 
@@ -205,7 +217,7 @@ EXAMPLES
     $ diva account use --user me@example.com
 ```
 
-_See code: [src/commands/account/use.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/account/use.ts)_
+_See code: [src/commands/account/use.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/account/use.ts)_
 
 ## `diva autocomplete [SHELL]`
 
@@ -264,7 +276,7 @@ EXAMPLES
     $ diva cloudserver create --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/create.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/cloudserver/create.ts)_
+_See code: [src/commands/cloudserver/create.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/create.ts)_
 
 ## `diva cloudserver delete`
 
@@ -292,7 +304,7 @@ EXAMPLES
     $ diva cloudserver delete --hostname my-vps --yes
 ```
 
-_See code: [src/commands/cloudserver/delete.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/cloudserver/delete.ts)_
+_See code: [src/commands/cloudserver/delete.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/delete.ts)_
 
 ## `diva cloudserver list`
 
@@ -314,7 +326,7 @@ EXAMPLES
     $ diva cloudserver list
 ```
 
-_See code: [src/commands/cloudserver/list.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/cloudserver/list.ts)_
+_See code: [src/commands/cloudserver/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/list.ts)_
 
 ## `diva cloudserver restart`
 
@@ -341,7 +353,7 @@ EXAMPLES
     $ diva cloudserver restart --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/restart.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/cloudserver/restart.ts)_
+_See code: [src/commands/cloudserver/restart.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/restart.ts)_
 
 ## `diva cloudserver start`
 
@@ -368,7 +380,7 @@ EXAMPLES
     $ diva cloudserver start --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/start.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/cloudserver/start.ts)_
+_See code: [src/commands/cloudserver/start.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/start.ts)_
 
 ## `diva cloudserver stop`
 
@@ -395,7 +407,7 @@ EXAMPLES
     $ diva cloudserver stop --hostname my-vps
 ```
 
-_See code: [src/commands/cloudserver/stop.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/cloudserver/stop.ts)_
+_See code: [src/commands/cloudserver/stop.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/cloudserver/stop.ts)_
 
 ## `diva deploy`
 
@@ -435,7 +447,7 @@ EXAMPLES
     DIVA_DEBUG=true diva deploy -s my-app
 ```
 
-_See code: [src/commands/deploy.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/deploy.ts)_
+_See code: [src/commands/deploy.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/deploy.ts)_
 
 ## `diva help [COMMAND]`
 
@@ -459,40 +471,21 @@ _See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/6.2.53
 
 ## `diva login`
 
-sign in to your hub.cloudiva.net account
+sign in with an API key from the panel
 
 ```
 USAGE
-  $ diva login [-h] [-u <value>] [-p <value>] [-t <value>]
+  $ diva login [-h] [-t <value>]
 
 FLAGS
-  -h, --help              Show CLI help.
-  -p, --password=<value>  your password (prompted for if omitted)
-  -t, --token=<value>     API token, for non-interactive sign-in
-  -u, --username=<value>  your email address
+  -h, --help           Show CLI help.
+  -t, --token=<value>  Panel API key (prefer the hidden prompt or DIVA_API_KEY)
 
 DESCRIPTION
-  sign in to your hub.cloudiva.net account
-
-EXAMPLES
-  Sign in interactively (prompts for email and password)
-
-    $ diva login
-
-  Sign in with an API token — the right choice for CI
-
-    $ diva login --token <your-api-token>
-
-  Pass the email up front and be prompted only for the password
-
-    $ diva login --email me@example.com
-
-  Add a second account (both stay signed in; switch with `account use`)
-
-    $ diva login --email other@example.com
+  sign in with an API key from the panel
 ```
 
-_See code: [src/commands/login.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/login.ts)_
+_See code: [src/commands/login.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/login.ts)_
 
 ## `diva plugins`
 
@@ -515,7 +508,7 @@ EXAMPLES
   $ diva plugins
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.85/src/commands/plugins/index.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.86/src/commands/plugins/index.ts)_
 
 ## `diva plugins add PLUGIN`
 
@@ -589,7 +582,7 @@ EXAMPLES
   $ diva plugins inspect myplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.85/src/commands/plugins/inspect.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.86/src/commands/plugins/inspect.ts)_
 
 ## `diva plugins install PLUGIN`
 
@@ -638,7 +631,7 @@ EXAMPLES
     $ diva plugins install someuser/someplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.85/src/commands/plugins/install.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.86/src/commands/plugins/install.ts)_
 
 ## `diva plugins link PATH`
 
@@ -669,7 +662,7 @@ EXAMPLES
   $ diva plugins link myplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.85/src/commands/plugins/link.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.86/src/commands/plugins/link.ts)_
 
 ## `diva plugins remove [PLUGIN]`
 
@@ -710,7 +703,7 @@ FLAGS
   --reinstall  Reinstall all plugins after uninstalling.
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.85/src/commands/plugins/reset.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.86/src/commands/plugins/reset.ts)_
 
 ## `diva plugins uninstall [PLUGIN]`
 
@@ -738,7 +731,7 @@ EXAMPLES
   $ diva plugins uninstall myplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.85/src/commands/plugins/uninstall.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.86/src/commands/plugins/uninstall.ts)_
 
 ## `diva plugins unlink [PLUGIN]`
 
@@ -782,7 +775,7 @@ DESCRIPTION
   Update installed plugins.
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.85/src/commands/plugins/update.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.86/src/commands/plugins/update.ts)_
 
 ## `diva service domain add`
 
@@ -810,7 +803,7 @@ EXAMPLES
     $ diva service domain add -s my-app -d www.example.com
 ```
 
-_See code: [src/commands/service/domain/add.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/domain/add.ts)_
+_See code: [src/commands/service/domain/add.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/domain/add.ts)_
 
 ## `diva service domain remove`
 
@@ -838,7 +831,7 @@ EXAMPLES
     $ diva service domain remove -s my-app -d www.example.com
 ```
 
-_See code: [src/commands/service/domain/remove.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/domain/remove.ts)_
+_See code: [src/commands/service/domain/remove.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/domain/remove.ts)_
 
 ## `diva service list`
 
@@ -864,7 +857,7 @@ EXAMPLES
     $ diva account use -u me@example.com && diva service list
 ```
 
-_See code: [src/commands/service/list.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/list.ts)_
+_See code: [src/commands/service/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/list.ts)_
 
 ## `diva service logs`
 
@@ -899,7 +892,7 @@ EXAMPLES
     $ diva service logs -s my-app > my-app.log
 ```
 
-_See code: [src/commands/service/logs.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/logs.ts)_
+_See code: [src/commands/service/logs.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/logs.ts)_
 
 ## `diva service resize`
 
@@ -933,7 +926,7 @@ EXAMPLES
     $ diva service resize -s my-app --ram 4
 ```
 
-_See code: [src/commands/service/resize.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/resize.ts)_
+_See code: [src/commands/service/resize.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/resize.ts)_
 
 ## `diva service restart`
 
@@ -964,7 +957,7 @@ EXAMPLES
     $ diva service restart -s my-app && diva service logs -s my-app
 ```
 
-_See code: [src/commands/service/restart.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/restart.ts)_
+_See code: [src/commands/service/restart.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/restart.ts)_
 
 ## `diva service start`
 
@@ -995,7 +988,7 @@ EXAMPLES
     $ diva service start -s my-app
 ```
 
-_See code: [src/commands/service/start.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/start.ts)_
+_See code: [src/commands/service/start.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/start.ts)_
 
 ## `diva service stop`
 
@@ -1026,7 +1019,7 @@ EXAMPLES
     $ diva service stop -s my-app
 ```
 
-_See code: [src/commands/service/stop.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/service/stop.ts)_
+_See code: [src/commands/service/stop.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/service/stop.ts)_
 
 ## `diva version`
 
@@ -1068,5 +1061,5 @@ EXAMPLES
     $ diva wallet list
 ```
 
-_See code: [src/commands/wallet/list.ts](https://github.com/cloudivanet/cli/blob/v0.9.0/src/commands/wallet/list.ts)_
+_See code: [src/commands/wallet/list.ts](https://github.com/cloudivanet/cli/blob/v0.10.0/src/commands/wallet/list.ts)_
 <!-- commandsstop -->
